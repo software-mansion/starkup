@@ -2,7 +2,7 @@
 
 set -eu
 
-SCRIPT_VERSION="0.3.23"
+SCRIPT_VERSION="0.3.24"
 
 SCRIPT_URL="https://sh.starkup.sh"
 REPO_URL="https://github.com/software-mansion/starkup"
