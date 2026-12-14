@@ -94,9 +94,14 @@ jobs:
       - name: Fetch latest Starknet Devnet version from GitHub releases
         id: devnet_version
         run: |
-          latest_version=$(curl -sS --fail -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/starknet-io/starknet-devnet/releases/latest | grep \"tag_name\": | awk '{print $2}' | tr -d 'v",')
+          release=$(curl -sS --fail -H "Authorization: Bearer $GITHUB_TOKEN" https://api.github.com/repos/software-mansion/starknet-devnet/releases/latest)
+          latest_version=$(printf '%s\n' "$release" | awk -F'"' '/"tag_name"/ {print $4}' | sed 's/^v//')
+          if [ -z "$latest_version" ]; then
+            echo 'Failed to fetch the latest Starknet Devnet release tag from GitHub.' >&2
+            exit 1
+          fi
           echo "Latest Starknet Devnet version found is $latest_version"
-          echo "LATEST=$latest_version" >> $GITHUB_OUTPUT
+          echo "LATEST=$latest_version" >> "$GITHUB_OUTPUT"
 
   test-legacy-asdf:
     name: test ${{ inputs.os }} (legacy asdf)
